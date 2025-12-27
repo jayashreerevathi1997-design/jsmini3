@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Projects</title>
+    <link rel="stylesheet" href="jsmini3.css">
+</head>
+<body>
+   
+
+    <h1>JavaScript Mini Projects</h1>
+
+    <!-- Mini Project 1: Simple Login System -->
+    <div class="project-card">
+        <h2>Mini Project 1: Simple Login System</h2>
+        <p>Click the button below to login. Check the console for results.</p>
+        <button id="loginBtn">Login</button>
+        <p class="note">Open browser console (F12) to see login messages</p>
+    </div>
+
+    <!-- Mini Project 2: Traffic Light System -->
+    <div class="project-card">
+        <h2>Mini Project 2: Traffic Light System</h2>
+        <p>Enter a traffic light color to see the rule.</p>
+        <button id="trafficBtn">Check Traffic Light</button>
+        <div id="trafficResult" class="result"></div>
+    </div>
+
+    <!-- Mini Project 3: Number Guessing Game -->
+    <div class="project-card">
+        <h2>Mini Project 3: Number Guessing Game</h2>
+        <p>Guess a random number between 1 and 100!</p>
+        <button id="guessBtn">Start Game</button>
+        <div id="guessResult" class="result"></div>
+    </div>
+
+    <!-- Mini Project 4: Age Eligibility Checker -->
+    <div class="project-card">
+        <h2>Mini Project 4: Age Eligibility Checker</h2>
+        <p>Enter your age to check eligibility for various activities.</p>
+        <button id="ageBtn">Check Eligibility</button>
+        <p class="note">Open browser console (F12) to see eligibility messages</p>
+    </div>
+
+    <!-- Mini Project 5: Grading System with Remarks -->
+    <div class="project-card">
+        <h2>Mini Project 5: Grading System</h2>
+        <p>Enter your marks (0-100) to get your grade and remark.</p>
+        <button id="gradeBtn">Check Grade</button>
+        <div id="gradeResult" class="result"></div>
+    </div>
+
+    <!-- Mini Project 6: Rock-Paper-Scissors Game -->
+    <div class="project-card">
+        <h2>Mini Project 6: Rock-Paper-Scissors</h2>
+        <p>Play against the computer! Choose rock, paper, or scissors.</p>
+        <button id="rpsBtn">Play Game</button>
+        <div id="rpsResult" class="result"></div>
+    </div>
+
+    <script>
+        // Mini Project 1: Simple Login System
+        // Stored credentials
+        const storedUsername = "admin";
+        const storedPassword = "1234";
+
+        document.getElementById("loginBtn").addEventListener("click", function() {
+            // Get username and password via prompt
+            const username = prompt("Enter username:");
+            const password = prompt("Enter password:");
+
+            // Check if username and password match stored values
+            if (username === storedUsername && password === storedPassword) {
+                console.log("✅ Login successful! Welcome, " + username + "!");
+            } else {
+                console.log("❌ Invalid credentials!");
+            }
+        });
+
+        // Mini Project 2: Traffic Light System
+        document.getElementById("trafficBtn").addEventListener("click", function() {
+            const color = prompt("Enter traffic light color (red, yellow, green):");
+            const resultDiv = document.getElementById("trafficResult");
+
+            // Convert to lowercase for case-insensitive comparison
+            const colorLower = color ? color.toLowerCase().trim() : "";
+
+            if (colorLower === "red") {
+                resultDiv.innerHTML = "🔴 Stop!";
+                resultDiv.className = "result red";
+            } else if (colorLower === "yellow") {
+                resultDiv.innerHTML = "🟡 Slow down!";
+                resultDiv.className = "result yellow";
+            } else if (colorLower === "green") {
+                resultDiv.innerHTML = "🟢 Go!";
+                resultDiv.className = "result green";
+            } else {
+                resultDiv.innerHTML = "❌ Invalid color!";
+                resultDiv.className = "result invalid";
+            }
+        });
+
+        // Mini Project 3: Number Guessing Game
+        document.getElementById("guessBtn").addEventListener("click", function() {
+            const randomNumber = Math.floor(Math.random() * 100) + 1;
+            const resultDiv = document.getElementById("guessResult");
+            let attempts = 0;
+            let guessed = false;
+
+            resultDiv.innerHTML = "🎮 Game started! Guess a number between 1-100";
+            resultDiv.className = "result";
+
+            while (!guessed) {
+                const guessInput = prompt("Enter your guess (1-100):");
+
+                // Check if user cancelled
+                if (guessInput === null) {
+                    resultDiv.innerHTML = "❌ Game cancelled! The number was " + randomNumber;
+                    resultDiv.className = "result invalid";
+                    break;
+                }
+
+                const guess = parseInt(guessInput);
+                attempts++;
+
+                if (isNaN(guess) || guess < 1 || guess > 100) {
+                    alert("Please enter a valid number between 1 and 100!");
+                    attempts--;
+                    continue;
+                }
+
+                if (guess < randomNumber) {
+                    alert("📈 Too low! Try again.");
+                } else if (guess > randomNumber) {
+                    alert("📉 Too high! Try again.");
+                } else {
+                    guessed = true;
+                    resultDiv.innerHTML = "🎉 Correct! You guessed " + randomNumber + " in " + attempts + " attempts!";
+                    resultDiv.className = "result green";
+                }
+            }
+        });
+
+        // Mini Project 4: Age Eligibility Checker
+        document.getElementById("ageBtn").addEventListener("click", function() {
+            const ageInput = prompt("Enter your age:");
+            const age = parseInt(ageInput);
+
+            // Check if valid number
+            if (isNaN(age) || age < 0) {
+                console.log("❌ Please enter a valid age!");
+                return;
+            }
+
+            console.log("--- Age Eligibility Results ---");
+            console.log("Your age: " + age);
+
+            if (age < 18) {
+                console.log("❌ You are not eligible for these activities.");
+            } else {
+                // Check all eligibilities for age >= 18
+                if (age >= 18) {
+                    console.log("✅ Eligible to vote.");
+                }
+                if (age >= 21) {
+                    console.log("✅ Can drink alcohol.");
+                }
+                if (age >= 25) {
+                    console.log("✅ Can rent a car.");
+                }
+            }
+            console.log("-------------------------------");
+        });
+
+        // Mini Project 5: Grading System with Remarks
+        document.getElementById("gradeBtn").addEventListener("click", function() {
+            const marksInput = prompt("Enter your marks (0-100):");
+            const marks = parseInt(marksInput);
+            const resultDiv = document.getElementById("gradeResult");
+
+            // Check if valid number
+            if (isNaN(marks) || marks < 0 || marks > 100) {
+                resultDiv.innerHTML = "❌ Please enter valid marks between 0-100!";
+                resultDiv.className = "result invalid";
+                return;
+            }
+
+            let grade, remark, className;
+
+            if (marks >= 90) {
+                grade = "A+";
+                remark = "Excellent";
+                className = "result grade-aplus";
+            } else if (marks >= 80) {
+                grade = "A";
+                remark = "Good";
+                className = "result grade-a";
+            } else if (marks >= 70) {
+                grade = "B";
+                remark = "Average";
+                className = "result grade-b";
+            } else if (marks >= 60) {
+                grade = "C";
+                remark = "Poor";
+                className = "result grade-c";
+            } else {
+                grade = "F";
+                remark = "Fail";
+                className = "result grade-f";
+            }
+
+            resultDiv.innerHTML = "📊 Marks: " + marks + " | Grade: " + grade + " | " + remark;
+            resultDiv.className = className;
+        });
+
+        // Mini Project 6: Rock-Paper-Scissors Game
+        document.getElementById("rpsBtn").addEventListener("click", function() {
+            const choices = ["rock", "paper", "scissors"];
+            const resultDiv = document.getElementById("rpsResult");
+
+            // Get player choice
+            const playerInput = prompt("Choose: rock, paper, or scissors");
+
+            // Check if user cancelled
+            if (playerInput === null) {
+                resultDiv.innerHTML = "❌ Game cancelled!";
+                resultDiv.className = "result invalid";
+                return;
+            }
+
+            const playerChoice = playerInput.toLowerCase().trim();
+
+            // Validate player choice
+            if (!choices.includes(playerChoice)) {
+                resultDiv.innerHTML = "❌ Invalid choice! Please enter rock, paper, or scissors.";
+                resultDiv.className = "result invalid";
+                return;
+            }
+
+            // Generate computer choice
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+            // Determine winner
+            let result, className;
+
+            if (playerChoice === computerChoice) {
+                result = "🤝 It's a TIE!";
+                className = "result rps-tie";
+            } else if (
+                (playerChoice === "rock" && computerChoice === "scissors") ||
+                (playerChoice === "paper" && computerChoice === "rock") ||
+                (playerChoice === "scissors" && computerChoice === "paper")
+            ) {
+                result = "🎉 You WIN!";
+                className = "result rps-win";
+            } else {
+                result = "😢 You LOSE!";
+                className = "result rps-lose";
+            }
+
+            // Display result
+            const emoji = { rock: "🪨", paper: "📄", scissors: "✂️" };
+            resultDiv.innerHTML = "You: " + emoji[playerChoice] + " " + playerChoice +
+                                  " | Computer: " + emoji[computerChoice] + " " + computerChoice +
+                                  "<br>" + result;
+            resultDiv.className = className;
+        });
+    </script>
+</body>
+</html>
